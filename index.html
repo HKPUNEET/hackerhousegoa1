@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HH Goa 2026 — Frame Yourself</title>
+<meta name="description" content="Upload a photo, get your branded HH Goa 2026 PFP frame or Builder ID card, and share it to X." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1E2B;
+    --ink-2:#123B49;
+    --sand:#F7ECD9;
+    --sand-dim:#D8CBAF;
+    --coral:#FF6B4A;
+    --coral-dim:#C24C33;
+    --gold:#FFC24B;
+    --palm:#1B6E5C;
+    --ring:1px solid rgba(247,236,217,0.14);
+    --radius-lg:22px;
+    --radius-md:14px;
+    --radius-sm:9px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 50% -10%, #163f4d 0%, var(--ink) 55%),
+      var(--ink);
+    color:var(--sand);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:28px 18px 0;
+  }
+  /* ---------- Header / wordmark ---------- */
+  header{
+    text-align:center;
+    padding:8px 0 22px;
+    position:relative;
+  }
+  .sunmark{
+    width:64px;height:64px;margin:0 auto 14px;
+    display:block;
+  }
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:clamp(34px,9vw,46px);
+    letter-spacing:-0.01em;
+    line-height:0.95;
+    margin:0;
+    text-transform:uppercase;
+  }
+  h1 .accent{color:var(--coral);}
+  .tagline{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sand-dim);
+    margin-top:10px;
+  }
+  .tagline .dot{color:var(--gold);}
+
+  /* ---------- Section cards ---------- */
+  .panel{
+    background:linear-gradient(180deg, rgba(247,236,217,0.05), rgba(247,236,217,0.02));
+    border:var(--ring);
+    border-radius:var(--radius-lg);
+    padding:18px;
+    margin-bottom:16px;
+  }
+  .panel-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .panel-label .n{
+    background:var(--gold);
+    color:var(--ink);
+    width:18px;height:18px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    font-weight:600;font-size:11px;
+  }
+
+  /* ---------- Format toggle ---------- */
+  .toggle{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .toggle button{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    padding:14px 10px;
+    border-radius:var(--radius-md);
+    border:1.5px solid rgba(247,236,217,0.16);
+    background:transparent;
+    color:var(--sand-dim);
+    cursor:pointer;
+    transition:border-color .15s, color .15s, background .15s;
+    text-align:left;
+    line-height:1.25;
+  }
+  .toggle button small{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:400;
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    text-transform:none;
+    opacity:0.75;
+    margin-top:3px;
+  }
+  .toggle button.active{
+    border-color:var(--coral);
+    color:var(--sand);
+    background:rgba(255,107,74,0.12);
+  }
+
+  /* ---------- Upload ---------- */
+  .dropzone{
+    border:1.5px dashed rgba(247,236,217,0.3);
+    border-radius:var(--radius-md);
+    padding:26px 16px;
+    text-align:center;
+    cursor:pointer;
+    position:relative;
+    transition:border-color .15s, background .15s;
+  }
+  .dropzone:hover, .dropzone.drag{
+    border-color:var(--gold);
+    background:rgba(255,194,75,0.06);
+  }
+  .dropzone input{
+    position:absolute;inset:0;opacity:0;cursor:pointer;
+  }
+  .dropzone .dz-icon{width:34px;height:34px;margin:0 auto 10px;opacity:0.85;}
+  .dropzone .dz-title{font-weight:600;font-size:14.5px;}
+  .dropzone .dz-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--sand-dim);margin-top:6px;letter-spacing:0.02em;
+  }
+  .file-status{
+    margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--palm);
+    display:none;
+  }
+  .file-status.show{display:block;}
+  .file-status.err{color:var(--coral);}
+
+  /* ---------- Reposition controls ---------- */
+  .reposition{
+    margin-top:14px;
+    display:none;
+  }
+  .reposition.show{display:block;}
+  .reposition-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--sand-dim);margin-bottom:6px;display:flex;justify-content:space-between;
+  }
+  input[type=range]{
+    width:100%;
+    accent-color:var(--coral);
+    height:20px;
+  }
+  .hint{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;color:var(--sand-dim);opacity:0.75;margin-top:4px;
+  }
+
+  /* ---------- Form fields ---------- */
+  .field{margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--sand-dim);margin-bottom:6px;
+  }
+  .field input[type=text]{
+    width:100%;
+    background:rgba(11,30,43,0.55);
+    border:1.5px solid rgba(247,236,217,0.16);
+    border-radius:var(--radius-sm);
+    padding:12px 12px;
+    color:var(--sand);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  .field input[type=text]:focus{border-color:var(--gold);}
+  .field input[type=text]::placeholder{color:rgba(247,236,217,0.35);}
+  .title-row{display:flex;gap:8px;align-items:stretch;}
+  .title-row input{flex:1;}
+  .dice{
+    flex:0 0 auto;
+    width:44px;
+    border-radius:var(--radius-sm);
+    border:1.5px solid rgba(247,236,217,0.16);
+    background:rgba(255,194,75,0.08);
+    color:var(--gold);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .dice:active{transform:scale(0.94);}
+
+  /* ---------- Preview ---------- */
+  .preview-wrap{
+    display:flex;
+    justify-content:center;
+    padding:6px 0 2px;
+  }
+  .canvas-shell{
+    position:relative;
+    max-width:100%;
+    touch-action:none;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 18px 50px -18px rgba(0,0,0,0.6);
+    background:#08161f;
+  }
+  canvas#stage{
+    display:block;
+    max-width:100%;
+    height:auto;
+    cursor:grab;
+  }
+  canvas#stage:active{cursor:grabbing;}
+  .empty-state{
+    aspect-ratio:1/1;
+    width:100%;
+    max-width:420px;
+    border-radius:var(--radius-lg);
+    border:1.5px dashed rgba(247,236,217,0.18);
+    display:flex;
+    align-items:center;justify-content:center;
+    color:var(--sand-dim);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-align:center;
+    padding:20px;
+  }
+
+  /* ---------- Actions ---------- */
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:16px;
+  }
+  .btn{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:15px 10px;
+    border-radius:var(--radius-md);
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:transform .1s, filter .15s, opacity .15s;
+  }
+  .btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .btn:active:not(:disabled){transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold),var(--coral));
+    color:var(--ink);
+  }
+  .btn-secondary{
+    background:transparent;
+    border:1.5px solid rgba(247,236,217,0.3);
+    color:var(--sand);
+  }
+  .btn-secondary:hover:not(:disabled){border-color:var(--sand);}
+  .btn svg{width:17px;height:17px;flex:0 0 auto;}
+
+  .share-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--sand-dim);
+    opacity:0.7;
+    text-align:center;
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  .toast{
+    position:fixed;
+    left:50%;bottom:22px;
+    transform:translateX(-50%) translateY(120%);
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    padding:12px 18px;
+    border-radius:999px;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,0.5);
+    transition:transform .25s ease;
+    z-index:50;
+    max-width:88vw;
+    text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  footer{
+    text-align:center;
+    padding:26px 18px 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--sand-dim);
+    opacity:0.55;
+    letter-spacing:0.04em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+
+  /* focus visibility */
+  button:focus-visible, input:focus-visible, .dropzone:focus-within{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <svg class="sunmark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFC24B"/>
+          <stop offset="1" stop-color="#FF6B4A"/>
+        </linearGradient>
+        <clipPath id="sc"><circle cx="32" cy="32" r="26"/></clipPath>
+      </defs>
+      <circle cx="32" cy="32" r="26" fill="url(#sg)"/>
+      <g clip-path="url(#sc)" fill="#0B1E2B" opacity="0.85">
+        <rect x="6" y="40" width="52" height="3"/>
+        <rect x="6" y="46" width="52" height="4"/>
+        <rect x="6" y="53" width="52" height="5"/>
+      </g>
+    </svg>
+    <h1>HH Goa <span class="accent">2026</span></h1>
+    <div class="tagline">Build under the sun <span class="dot">·</span> ship on the sand</div>
+  </header>
+
+  <!-- STEP 1: FORMAT -->
+  <section class="panel">
+    <div class="panel-label"><span class="n">1</span>Pick your format</div>
+    <div class="toggle" role="group" aria-label="Choose graphic format">
+      <button id="fmt-pfp" class="active" type="button" aria-pressed="true">PFP Frame
+        <small>Circular overlay for your X avatar</small>
+      </button>
+      <button id="fmt-card" type="button" aria-pressed="false">Builder ID
+        <small>Shareable event badge card</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 2: UPLOAD -->
+  <section class="panel">
+    <div class="panel-label"><span class="n">2</span>Upload your photo</div>
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept="image/*,.heic,.heif" aria-label="Upload a photo" />
+      <svg class="dz-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 16V4M12 4L7 9M12 4l5 5" stroke="#F7ECD9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="#F7ECD9" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div class="dz-title">Tap to upload, or drag a photo in</div>
+      <div class="dz-sub">JPG · PNG · HEIC — any crop, any orientation</div>
+    </label>
+    <div class="file-status" id="file-status"></div>
+
+    <div class="reposition" id="reposition">
+      <div class="reposition-label"><span>Zoom</span></div>
+      <input type="range" id="zoom" min="100" max="260" value="100" aria-label="Zoom photo" />
+      <div class="hint">Drag the photo in the preview below to reposition it.</div>
+    </div>
+  </section>
+
+  <!-- STEP 3: DETAILS (card only) -->
+  <section class="panel" id="details-panel" style="display:none;">
+    <div class="panel-label"><span class="n">3</span>Your details</div>
+    <div class="field">
+      <label for="inp-name">Name</label>
+      <input type="text" id="inp-name" maxlength="28" placeholder="e.g. Meera Nair" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="inp-role">Stack / role</label>
+      <input type="text" id="inp-role" maxlength="24" placeholder="e.g. Backend, Rust" />
+    </div>
+    <div class="field">
+      <label for="inp-title">Builder title</label>
+      <div class="title-row">
+        <input type="text" id="inp-title" maxlength="40" placeholder="Generated for you" readonly />
+        <button class="dice" id="btn-reroll" type="button" aria-label="Generate a new builder title">🎲</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="panel">
+    <div class="panel-label"><span class="n" id="step-preview-n">3</span>Your graphic</div>
+    <div class="preview-wrap">
+      <div class="empty-state" id="empty-state">Upload a photo above and your HH Goa 2026 graphic will appear here instantly.</div>
+      <div class="canvas-shell" id="canvas-shell" style="display:none;">
+        <canvas id="stage"></canvas>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" id="btn-download" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V3M12 15l-4-4M12 15l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Download
+      </button>
+      <button class="btn btn-primary" id="btn-share" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7.1l-5.5-7.2L4.3 22H1.2l8.1-9.3L1 2h7.3l5 6.6L18.9 2zm-1.2 18h1.9L7.4 4H5.3l12.4 16z"/></svg>
+        Share to X
+      </button>
+    </div>
+    <div class="share-note" id="share-note">Sharing attaches the graphic directly where your device supports it. Otherwise the image downloads and the X composer opens for you to attach it.</div>
+  </section>
+</div>
+
+<footer>HH Goa 2026 · Frame yourself · #FrameInGoa</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===================== State ===================== */
+  const state = {
+    format: 'pfp',        // 'pfp' | 'card'
+    img: null,
+    zoom: 1,
+    offsetX: 0,
+    offsetY: 0,
+    dragging:false,
+    dragStart:null,
+    name:'',
+    role:'',
+    title:'',
+    seat: String(Math.floor(10 + Math.random()*89)).padStart(3,'0')
+  };
+
+  const PFP_SIZE = 1200;
+  const CARD_W = 1080, CARD_H = 1350;
+
+  const COLORS = {
+    ink:'#0B1E2B', inkAlt:'#123B49', sand:'#F7ECD9', sandDim:'#D8CBAF',
+    coral:'#FF6B4A', coralDim:'#C24C33', gold:'#FFC24B', palm:'#1B6E5C'
+  };
+
+  /* ===================== DOM refs ===================== */
+  const $ = (id)=>document.getElementById(id);
+  const fmtPfpBtn = $('fmt-pfp'), fmtCardBtn = $('fmt-card');
+  const dropzone = $('dropzone'), fileInput = $('file-input'), fileStatus = $('file-status');
+  const repositionBox = $('reposition'), zoomSlider = $('zoom');
+  const detailsPanel = $('details-panel');
+  const nameInput = $('inp-name'), roleInput = $('inp-role'), titleInput = $('inp-title'), rerollBtn = $('btn-reroll');
+  const emptyState = $('empty-state'), canvasShell = $('canvas-shell'), canvas = $('stage');
+  const downloadBtn = $('btn-download'), shareBtn = $('btn-share');
+  const toastEl = $('toast');
+  const ctx = canvas.getContext('2d');
+
+  /* ===================== Toast ===================== */
+  let toastTimer = null;
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove('show'), ms||3200);
+  }
+
+  /* ===================== Format toggle ===================== */
+  function setFormat(fmt){
+    state.format = fmt;
+    fmtPfpBtn.classList.toggle('active', fmt==='pfp');
+    fmtPfpBtn.setAttribute('aria-pressed', fmt==='pfp');
+    fmtCardBtn.classList.toggle('active', fmt==='card');
+    fmtCardBtn.setAttribute('aria-pressed', fmt==='card');
+    detailsPanel.style.display = fmt==='card' ? '' : 'none';
+    $('step-preview-n').textContent = fmt==='card' ? '4' : '3';
+    // reset pan/zoom since aspect regions differ
+    state.zoom = 1; state.offsetX = 0; state.offsetY = 0; zoomSlider.value = 100;
+    render();
+  }
+  fmtPfpBtn.addEventListener('click', ()=>setFormat('pfp'));
+  fmtCardBtn.addEventListener('click', ()=>setFormat('card'));
+
+  /* ===================== Builder title generator ===================== */
+  const TEMPLATES = [
+    "{role} Wave Rider","Chief {role} Castaway","{role} Sunset Shipper",
+    "Beach Shack {role}","{role} Monsoon Hacker","Palm-Frond {role}",
+    "{role} of the Tide","Midnight {role}, Morning Tide","{role} Tidal Force",
+    "Sandbox {role}","{role} on Goa Time","Barefoot {role}"
+  ];
+  function titleCase(s){
+    return s.replace(/\w\S*/g, t => t.charAt(0).toUpperCase()+t.slice(1));
+  }
+  function genTitle(){
+    const roleRaw = (roleInput.value||'').trim();
+    const role = roleRaw ? titleCase(roleRaw) : 'Builder';
+    const t = TEMPLATES[Math.floor(Math.random()*TEMPLATES.length)];
+    state.title = t.replace('{role}', role);
+    titleInput.value = state.title;
+    render();
+  }
+  rerollBtn.addEventListener('click', genTitle);
+  roleInput.addEventListener('input', ()=>{ state.role = roleInput.value; genTitle(); });
+  nameInput.addEventListener('input', ()=>{ state.name = nameInput.value; render(); });
+
+  /* ===================== HEIC handling ===================== */
+  let heicLoaderPromise = null;
+  function ensureHeic2any(){
+    if (window.heic2any) return Promise.resolve();
+    if (heicLoaderPromise) return heicLoaderPromise;
+    heicLoaderPromise = new Promise((resolve, reject)=>{
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+      s.onload = resolve;
+      s.onerror = ()=>reject(new Error('heic-lib-failed'));
+      document.head.appendChild(s);
+    });
+    return heicLoaderPromise;
+  }
+
+  async function loadImageFile(file){
+    let blob = file;
+    const isHeic = /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name);
+    if (isHeic){
+      try{
+        await ensureHeic2any();
+        blob = await window.heic2any({ blob:file, toType:'image/jpeg', quality:0.92 });
+        if (Array.isArray(blob)) blob = blob[0];
+      }catch(e){
+        throw new Error('This HEIC photo could not be converted in your browser. Try a JPG or PNG, or take a screenshot of the photo first.');
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    try{
+      const img = await new Promise((resolve, reject)=>{
+        const im = new Image();
+        im.onload = ()=>resolve(im);
+        im.onerror = ()=>reject(new Error('That file could not be read as an image.'));
+        im.src = url;
+      });
+      return img;
+    } finally {
+      // keep url alive for the image's lifetime; revoked on next load
+    }
+  }
+
+  async function handleFile(file){
+    if (!file) return;
+    fileStatus.classList.remove('err');
+    fileStatus.classList.add('show');
+    fileStatus.textContent = 'Reading photo…';
+    try{
+      const img = await loadImageFile(file);
+      state.img = img;
+      state.zoom = 1; state.offsetX = 0; state.offsetY = 0; zoomSlider.value = 100;
+      fileStatus.textContent = '✓ Photo loaded — ' + (file.name||'image');
+      repositionBox.classList.add('show');
+      emptyState.style.display = 'none';
+      canvasShell.style.display = '';
+      downloadBtn.disabled = false;
+      shareBtn.disabled = false;
+      render();
+    }catch(err){
+      fileStatus.classList.add('err');
+      fileStatus.textContent = err.message || 'Could not load that photo. Try another file.';
+    }
+  }
+
+  fileInput.addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    handleFile(f);
+  });
+  ['dragover','dragenter'].forEach(evt=>{
+    dropzone.addEventListener(evt, (e)=>{ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(evt=>{
+    dropzone.addEventListener(evt, (e)=>{ dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', (e)=>{
+    e.preventDefault();
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+
+  zoomSlider.addEventListener('input', ()=>{
+    state.zoom = Number(zoomSlider.value)/100;
+    clampOffset();
+    render();
+  });
+
+  /* ===================== Drag to reposition ===================== */
+  let lastBox = null; // {x,y,w,h} of the photo region in canvas px, set during render
+
+  function canvasPointFromEvent(e){
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const cx = (e.clientX!==undefined? e.clientX : (e.touches&&e.touches[0].clientX)) - rect.left;
+    const cy = (e.clientY!==undefined? e.clientY : (e.touches&&e.touches[0].clientY)) - rect.top;
+    return { x: cx*scaleX, y: cy*scaleY };
+  }
+
+  function clampOffset(){
+    if (!state.img || !lastBox) return;
+    const scale = Math.max(lastBox.w/state.img.width, lastBox.h/state.img.height) * state.zoom;
+    const iw = state.img.width*scale, ih = state.img.height*scale;
+    const maxX = Math.max(0,(iw-lastBox.w)/2);
+    const maxY = Math.max(0,(ih-lastBox.h)/2);
+    state.offsetX = Math.max(-maxX, Math.min(maxX, state.offsetX));
+    state.offsetY = Math.max(-maxY, Math.min(maxY, state.offsetY));
+  }
+
+  canvas.addEventListener('pointerdown', (e)=>{
+    if (!state.img) return;
+    state.dragging = true;
+    state.dragStart = { p: canvasPointFromEvent(e), ox: state.offsetX, oy: state.offsetY };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e)=>{
+    if (!state.dragging) return;
+    const p = canvasPointFromEvent(e);
+    state.offsetX = state.dragStart.ox + (p.x - state.dragStart.p.x);
+    state.offsetY = state.dragStart.oy + (p.y - state.dragStart.p.y);
+    clampOffset();
+    render();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(evt=>{
+    canvas.addEventListener(evt, ()=>{ state.dragging=false; });
+  });
+
+  /* ===================== Drawing helpers ===================== */
+  function roundRectPath(c,x,y,w,h,r){
+    if (typeof r === 'number') r = {tl:r,tr:r,br:r,bl:r};
+    c.beginPath();
+    c.moveTo(x+r.tl,y);
+    c.lineTo(x+w-r.tr,y);
+    c.arcTo(x+w,y,x+w,y+r.tr,r.tr);
+    c.lineTo(x+w,y+h-r.br);
+    c.arcTo(x+w,y+h,x+w-r.br,y+h,r.br);
+    c.lineTo(x+r.bl,y+h);
+    c.arcTo(x,y+h,x,y+h-r.bl,r.bl);
+    c.lineTo(x,y+r.tl);
+    c.arcTo(x,y,x+r.tl,y,r.tl);
+    c.closePath();
+  }
+
+  function drawCoverInPath(c, img, x, y, w, h, zoom, offsetX, offsetY){
+    c.save();
+    c.beginPath(); c.rect(x,y,w,h); c.clip();
+    const scale = Math.max(w/img.width, h/img.height) * zoom;
+    const iw = img.width*scale, ih = img.height*scale;
+    const ix = x + (w-iw)/2 + offsetX;
+    const iy = y + (h-ih)/2 + offsetY;
+    c.drawImage(img, ix, iy, iw, ih);
+    c.restore();
+  }
+
+  function drawFrond(c, baseX, baseY, angleDeg, length, width, color, alpha){
+    c.save();
+    c.globalAlpha = alpha===undefined?1:alpha;
+    c.translate(baseX, baseY);
+    c.rotate(angleDeg*Math.PI/180);
+    c.beginPath();
+    c.moveTo(0,0);
+    c.quadraticCurveTo(length*0.32, -width, length, -width*0.18);
+    c.quadraticCurveTo(length*0.55, width*0.10, 0, 0);
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+    // midrib
+    c.strokeStyle = 'rgba(11,30,43,0.35)';
+    c.lineWidth = Math.max(1, width*0.05);
+    c.beginPath();
+    c.moveTo(0,0);
+    c.quadraticCurveTo(length*0.45,-width*0.05,length*0.92,-width*0.14);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawFrondCluster(c, x, y, baseAngle, spread, count, length, width, color, alpha){
+    const start = baseAngle - spread/2;
+    const step = count>1 ? spread/(count-1) : 0;
+    for (let i=0;i<count;i++){
+      const a = start + step*i;
+      const l = length * (0.82 + 0.36*Math.sin(i*1.7));
+      drawFrond(c, x, y, a, l, width, color, alpha);
+    }
+  }
+
+  function drawSunDisc(c, cx, cy, r){
+    const grad = c.createLinearGradient(cx, cy-r, cx, cy+r);
+    grad.addColorStop(0, COLORS.gold);
+    grad.addColorStop(1, COLORS.coral);
+    c.save();
+    c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fillStyle = grad; c.fill();
+    c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.clip();
+    c.fillStyle = 'rgba(11,30,43,0.85)';
+    const stripes = [0.16,0.34,0.48,0.60,0.70,0.785,0.86,0.925];
+    stripes.forEach((f,i)=>{
+      const y = cy - r + f*2*r;
+      const th = r*0.028*(1+i*0.14);
+      c.fillRect(cx-r, y, 2*r, th);
+    });
+    c.restore();
+  }
+
+  // Draws text following the BOTTOM arc of a circle, upright and reading left-to-right.
+  // startAngle/totalAngle are in the standard canvas angle space (0 = 3 o'clock, PI/2 = 6 o'clock, y-down).
+  function drawArcText(c, text, cx, cy, radius, startAngle, totalAngle, font, color){
+    c.save();
+    c.font = font;
+    c.fillStyle = color;
+    c.textBaseline = 'middle';
+    c.textAlign = 'center';
+    const chars = text.split('');
+    const widths = chars.map(ch=>c.measureText(ch).width);
+    const totalW = widths.reduce((a,b)=>a+b,0) || 1;
+    // Walk from the high end of the angle range down to the low end so that,
+    // on the bottom arc, characters progress left-to-right as a viewer reads them.
+    let angle = startAngle + totalAngle;
+    for (let i=0;i<chars.length;i++){
+      const w = widths[i];
+      const charAngle = (w/totalW) * totalAngle;
+      const mid = angle - charAngle/2;
+      const x = cx + radius*Math.cos(mid);
+      const y = cy + radius*Math.sin(mid);
+      c.save();
+      c.translate(x,y);
+      c.rotate(mid - Math.PI/2);
+      c.fillText(chars[i], 0, 0);
+      c.restore();
+      angle -= charAngle;
+    }
+    c.restore();
+  }
+
+  function drawDashedDivider(c, x1, y, x2, color){
+    c.save();
+    c.strokeStyle = color;
+    c.lineWidth = 3;
+    c.setLineDash([2,16]);
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(x1,y); c.lineTo(x2,y);
+    c.stroke();
+    c.restore();
+  }
+
+  /* ===================== PFP renderer ===================== */
+  function renderPFP(){
+    canvas.width = PFP_SIZE; canvas.height = PFP_SIZE;
+    const c = ctx;
+    const cx = PFP_SIZE/2, cy = PFP_SIZE/2;
+    const R = PFP_SIZE/2;
+
+    // backdrop (visible only if not circle-cropped)
+    const bg = c.createRadialGradient(cx, cy*0.55, PFP_SIZE*0.05, cx, cy, PFP_SIZE*0.75);
+    bg.addColorStop(0, COLORS.inkAlt);
+    bg.addColorStop(1, COLORS.ink);
+    c.fillStyle = bg;
+    c.fillRect(0,0,PFP_SIZE,PFP_SIZE);
+
+    // corner fronds (only visible in the uncropped square)
+    drawFrondCluster(c, 14, PFP_SIZE-14, -55, 70, 4, 210, 46, COLORS.palm, 0.9);
+    drawFrondCluster(c, PFP_SIZE-14, PFP_SIZE-14, -125, 70, 4, 190, 42, COLORS.palm, 0.9);
+
+    const ringWidth = PFP_SIZE*0.075; // ~90px @1200
+    const photoR = R - ringWidth;
+
+    if (state.img){
+      lastBox = { x: cx-photoR, y: cy-photoR, w: photoR*2, h: photoR*2 };
+      c.save();
+      c.beginPath(); c.arc(cx,cy,photoR,0,Math.PI*2); c.clip();
+      drawCoverInPath(c, state.img, lastBox.x, lastBox.y, lastBox.w, lastBox.h, state.zoom, state.offsetX, state.offsetY);
+      c.restore();
+      // subtle vignette so the ring reads clearly over any photo
+      const vg = c.createRadialGradient(cx,cy,photoR*0.75,cx,cy,photoR);
+      vg.addColorStop(0,'rgba(11,30,43,0)');
+      vg.addColorStop(1,'rgba(11,30,43,0.28)');
+      c.save(); c.beginPath(); c.arc(cx,cy,photoR,0,Math.PI*2); c.clip();
+      c.fillStyle = vg; c.fillRect(lastBox.x,lastBox.y,lastBox.w,lastBox.h);
+      c.restore();
+    } else {
+      lastBox = { x: cx-photoR, y: cy-photoR, w: photoR*2, h: photoR*2 };
+      c.save();
+      c.beginPath(); c.arc(cx,cy,photoR,0,Math.PI*2); c.clip();
+      c.fillStyle = COLORS.inkAlt;
+      c.fillRect(lastBox.x,lastBox.y,lastBox.w,lastBox.h);
+      c.restore();
+    }
+
+    // decorative ring band (between photoR and R)
+    c.save();
+    c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2);
+    c.arc(cx,cy,photoR,0,Math.PI*2,true);
+    c.clip('evenodd');
+    const ringGrad = c.createLinearGradient(cx, cy-R, cx, cy+R);
+    ringGrad.addColorStop(0, COLORS.gold);
+    ringGrad.addColorStop(0.5, COLORS.coral);
+    ringGrad.addColorStop(1, COLORS.coralDim);
+    c.fillStyle = ringGrad;
+    c.fillRect(cx-R,cy-R,R*2,R*2);
+    c.restore();
+
+    // small diamond accents inside the ring at 9 & 3 o'clock, flanking the wordmark
+    const midR = (photoR+R)/2;
+    [180, 0].forEach((deg)=>{
+      const rad = deg*Math.PI/180;
+      const x = cx + midR*Math.cos(rad), y = cy + midR*Math.sin(rad);
+      c.save();
+      c.translate(x,y); c.rotate(Math.PI/4);
+      const s = ringWidth*0.22;
+      c.fillStyle = 'rgba(11,30,43,0.55)';
+      c.fillRect(-s/2,-s/2,s,s);
+      c.restore();
+    });
+
+    // wordmark along bottom arc of the ring
+    const fontSize = Math.round(PFP_SIZE*0.034);
+    drawArcText(c, 'HH GOA 2026', cx, cy, (photoR+R)/2, Math.PI*0.5 - 0.62, 1.24,
+      `700 ${fontSize}px 'Bricolage Grotesque', sans-serif`, COLORS.ink, 'center');
+
+    // small sun stamp at top of ring
+    drawSunDisc(c, cx, cy - (photoR+R)/2, ringWidth*0.34);
+
+    // crisp inner/outer strokes
+    c.save();
+    c.strokeStyle = 'rgba(11,30,43,0.5)'; c.lineWidth = PFP_SIZE*0.006;
+    c.beginPath(); c.arc(cx,cy,photoR,0,Math.PI*2); c.stroke();
+    c.strokeStyle = COLORS.sand; c.lineWidth = PFP_SIZE*0.004;
+    c.beginPath(); c.arc(cx,cy,R-PFP_SIZE*0.003,0,Math.PI*2); c.stroke();
+    c.restore();
+  }
+
+  /* ===================== Card renderer ===================== */
+  function renderCard(){
+    canvas.width = CARD_W; canvas.height = CARD_H;
+    const c = ctx;
+
+    // base
+    const bg = c.createLinearGradient(0,0,0,CARD_H);
+    bg.addColorStop(0, COLORS.inkAlt);
+    bg.addColorStop(1, COLORS.ink);
+    c.fillStyle = bg;
+    c.fillRect(0,0,CARD_W,CARD_H);
+
+    // outer card border
+    roundRectPath(c, 16,16, CARD_W-32, CARD_H-32, 28);
+    c.save(); c.clip();
+
+    // ---- header band ----
+    const headerH = 350;
+    const hg = c.createLinearGradient(0,0,0,headerH);
+    hg.addColorStop(0, '#1a4f5f');
+    hg.addColorStop(1, COLORS.inkAlt);
+    c.fillStyle = hg;
+    c.fillRect(0,0,CARD_W,headerH);
+
+    // sun behind horizon
+    drawSunDisc(c, CARD_W/2, 158, 150);
+
+    // wave horizon strip separating header from body
+    c.save();
+    c.beginPath();
+    c.moveTo(0, headerH-26);
+    for (let x=0;x<=CARD_W;x+=40){
+      const y = headerH-26 + Math.sin(x/60)*10;
+      c.lineTo(x,y);
+    }
+    c.lineTo(CARD_W, headerH+40); c.lineTo(0, headerH+40); c.closePath();
+    c.fillStyle = COLORS.ink;
+    c.fill();
+    c.restore();
+
+    // corner fronds in header
+    drawFrondCluster(c, 10, headerH-20, -35, 60, 3, 150, 34, COLORS.palm, 0.85);
+    drawFrondCluster(c, CARD_W-10, headerH-20, -145, 60, 3, 150, 34, COLORS.palm, 0.85);
+
+    // wordmark
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = COLORS.sand;
+    c.font = "800 32px 'Bricolage Grotesque', sans-serif";
+    c.fillText('BUILDER PASS', CARD_W/2, 66);
+    c.font = "800 23px 'Bricolage Grotesque', sans-serif";
+    c.fillStyle = COLORS.gold;
+    c.fillText('HH GOA 2026', CARD_W/2, 98);
+
+    // ---- photo (overlapping the horizon) ----
+    const photoSize = 380;
+    const photoX = CARD_W/2 - photoSize/2;
+    const photoY = headerH - photoSize/2 - 8;
+    lastBox = { x: photoX, y: photoY, w: photoSize, h: photoSize };
+
+    // ring behind photo
+    roundRectPath(c, photoX-10, photoY-10, photoSize+20, photoSize+20, 30);
+    c.fillStyle = COLORS.sand;
+    c.fill();
+    roundRectPath(c, photoX-4, photoY-4, photoSize+8, photoSize+8, 26);
+    c.fillStyle = COLORS.ink;
+    c.fill();
+
+    c.save();
+    roundRectPath(c, photoX, photoY, photoSize, photoSize, 22);
+    c.clip();
+    if (state.img){
+      drawCoverInPath(c, state.img, photoX, photoY, photoSize, photoSize, state.zoom, state.offsetX, state.offsetY);
+    } else {
+      c.fillStyle = COLORS.inkAlt; c.fillRect(photoX,photoY,photoSize,photoSize);
+      c.fillStyle = COLORS.sandDim;
+      c.font = "13px 'IBM Plex Mono', monospace";
+      c.textAlign='center';
+      c.fillText('YOUR PHOTO', photoX+photoSize/2, photoY+photoSize/2);
+    }
+    c.restore();
+
+    // ---- name ----
+    let y = photoY + photoSize + 62;
+    c.fillStyle = COLORS.sand;
+    c.textAlign = 'center';
+    c.textBaseline = 'alphabetic';
+    const nameText = (state.name && state.name.trim()) ? state.name.trim() : 'Your Name Here';
+    fitText(c, nameText, CARD_W-120, 48, "800", "'Bricolage Grotesque', sans-serif");
+    c.fillText(nameText, CARD_W/2, y);
+
+    // ---- role chip ----
+    y += 48;
+    const roleText = ((state.role && state.role.trim()) ? state.role.trim() : 'Builder').toUpperCase();
+    c.font = "600 18px 'IBM Plex Mono', monospace";
+    const chipPadX = 22;
+    const chipW = Math.min(CARD_W-140, c.measureText(roleText).width + chipPadX*2);
+    roundRectPath(c, CARD_W/2-chipW/2, y, chipW, 42, 21);
+    c.fillStyle = COLORS.coral;
+    c.fill();
+    c.fillStyle = COLORS.ink;
+    c.textAlign='center';
+    c.fillText(roleText, CARD_W/2, y+21+6);
+
+    // ---- builder title ----
+    y += 78;
+    const titleText = (state.title && state.title.trim()) ? state.title.trim() : 'Sunset Shipper';
+    const titleFull = '— ' + titleText + ' —';
+    c.fillStyle = COLORS.gold;
+    c.textAlign='center';
+    fitText(c, titleFull, CARD_W-100, 22, "italic 600", "'Inter', sans-serif");
+    c.fillText(titleFull, CARD_W/2, y);
+
+    // ---- divider ----
+    y += 48;
+    drawDashedDivider(c, 70, y, CARD_W-70, 'rgba(247,236,217,0.35)');
+    [70, CARD_W-70].forEach(nx=>{
+      c.beginPath(); c.arc(nx, y, 12, 0, Math.PI*2);
+      c.fillStyle = COLORS.ink; c.fill();
+    });
+
+    // ---- event details strip ----
+    y += 60;
+    const cols = [
+      {label:'EVENT', value:'HH GOA'},
+      {label:'YEAR', value:'2026'},
+      {label:'SEAT NO.', value: state.seat}
+    ];
+    const colX = [CARD_W*0.2, CARD_W*0.5, CARD_W*0.8];
+    cols.forEach((col,i)=>{
+      c.textAlign='center';
+      c.font = "600 12px 'IBM Plex Mono', monospace";
+      c.fillStyle = COLORS.sandDim;
+      c.fillText(col.label, colX[i], y);
+      c.font = "700 21px 'IBM Plex Mono', monospace";
+      c.fillStyle = COLORS.sand;
+      c.fillText(col.value, colX[i], y+30);
+    });
+    c.strokeStyle = 'rgba(247,236,217,0.18)';
+    c.lineWidth = 1.5;
+    [ (colX[0]+colX[1])/2, (colX[1]+colX[2])/2 ].forEach(sx=>{
+      c.beginPath(); c.moveTo(sx, y-14); c.lineTo(sx, y+34); c.stroke();
+    });
+
+    // ---- decorative dusk band (fills the lower card) ----
+    const bandTop = y + 70;
+    const bandBottom = CARD_H - 150;
+    c.save();
+
+    // scattered stars
+    let seed = 42;
+    function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+    for (let i=0;i<60;i++){
+      const sx = rnd()*CARD_W, sy = bandTop + rnd()*(bandBottom-bandTop)*0.55;
+      c.globalAlpha = 0.15 + rnd()*0.35;
+      c.fillStyle = COLORS.sand;
+      c.beginPath(); c.arc(sx, sy, 1.4+rnd()*1.6, 0, Math.PI*2); c.fill();
+    }
+    c.globalAlpha = 1;
+
+    // layered dune silhouettes
+    function dune(baseY, amp, phase, color, alpha){
+      c.save();
+      c.globalAlpha = alpha;
+      c.beginPath();
+      c.moveTo(0, bandBottom+2);
+      c.lineTo(0, baseY);
+      for (let x=0;x<=CARD_W;x+=30){
+        c.lineTo(x, baseY + Math.sin(x/140+phase)*amp);
+      }
+      c.lineTo(CARD_W, bandBottom+2);
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+      c.restore();
+    }
+    dune(bandBottom-92, 18, 0.6, COLORS.inkAlt, 0.9);
+    dune(bandBottom-52, 14, 2.1, COLORS.palm, 0.35);
+    dune(bandBottom-20, 10, 3.4, COLORS.palm, 0.55);
+
+    // tagline, centered in the open sky area of the band
+    c.textAlign='center';
+    c.fillStyle = COLORS.sandDim;
+    c.font = "600 13px 'IBM Plex Mono', monospace";
+    c.fillText('BUILD UNDER THE SUN  ·  SHIP ON THE SAND', CARD_W/2, bandTop + (bandBottom-bandTop)*0.32);
+
+    // palm silhouettes anchoring the dune line
+    drawFrondCluster(c, 40, bandBottom-4, -40, 70, 3, 110, 26, COLORS.ink, 0.7);
+    drawFrondCluster(c, CARD_W-40, bandBottom-4, -140, 70, 3, 110, 26, COLORS.ink, 0.7);
+    c.restore();
+
+    // ---- footer meta ----
+    const footerY = CARD_H - 90;
+    drawDashedDivider(c, 70, footerY-32, CARD_W-70, 'rgba(247,236,217,0.25)');
+    c.textAlign='left';
+    c.font = "500 14px 'IBM Plex Mono', monospace";
+    c.fillStyle = COLORS.sandDim;
+    c.fillText('HACKER HOUSE · GOA', 60, footerY+4);
+
+    c.textAlign='right';
+    c.fillStyle = COLORS.coral;
+    c.font = "700 18px 'IBM Plex Mono', monospace";
+    c.fillText('#FrameInGoa', CARD_W-60, footerY+4);
+
+    c.restore(); // end outer clip
+
+    // outer border stroke
+    roundRectPath(c, 16,16, CARD_W-32, CARD_H-32, 28);
+    c.strokeStyle = 'rgba(247,236,217,0.25)';
+    c.lineWidth = 2;
+    c.stroke();
+  }
+
+  function fitText(c, text, maxWidth, baseSize, weight, family){
+    let size = baseSize;
+    c.font = `${weight} ${size}px ${family}`;
+    while (c.measureText(text).width > maxWidth && size > 18){
+      size -= 2;
+      c.font = `${weight} ${size}px ${family}`;
+    }
+  }
+
+  /* ===================== Master render ===================== */
+  function render(){
+    if (state.format === 'pfp') renderPFP(); else renderCard();
+  }
+
+  // initial idle preview (no photo yet) so canvas isn't blank once shown
+  window.addEventListener('load', ()=>{
+    document.fonts && document.fonts.ready.then(render).catch(render);
+  });
+
+  /* ===================== Download ===================== */
+  function suggestedFilename(){
+    const tag = state.format === 'pfp' ? 'pfp-frame' : 'builder-id';
+    const who = (state.name||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    return `hhgoa2026-${tag}${who?('-'+who):''}.png`;
+  }
+
+  function canvasToBlob(){
+    return new Promise((resolve)=> canvas.toBlob(resolve, 'image/png', 0.95));
+  }
+
+  downloadBtn.addEventListener('click', async ()=>{
+    if (!state.img){ toast('Upload a photo first.'); return; }
+    const blob = await canvasToBlob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = suggestedFilename();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    toast('Saved — check your downloads.');
+  });
+
+  /* ===================== Share to X ===================== */
+  function captionText(){
+    if (state.format === 'pfp'){
+      return `Just framed myself for HH Goa 2026 🌅 who else is building on the sand this year? #FrameInGoa`;
+    }
+    const t = (state.title||'Sunset Shipper');
+    return `My HH Goa 2026 builder ID is in ⚡🏖️ officially a ${t}. See you on the sand. #FrameInGoa`;
+  }
+
+  shareBtn.addEventListener('click', async ()=>{
+    if (!state.img){ toast('Upload a photo first.'); return; }
+    const blob = await canvasToBlob();
+    const text = captionText();
+    const filename = suggestedFilename();
+
+    try{
+      const file = new File([blob], filename, { type:'image/png' });
+      if (navigator.canShare && navigator.canShare({ files:[file] })){
+        await navigator.share({ files:[file], text, title:'HH Goa 2026' });
+        return;
+      }
+    }catch(err){
+      if (err && err.name === 'AbortError') return; // user cancelled, do nothing
+      // fall through to fallback
+    }
+
+    // Fallback: download the image, then open X compose with the caption pre-filled.
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+
+    const intent = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+    window.open(intent, '_blank', 'noopener');
+    toast('Image downloaded — attach it in the X window that just opened.', 4600);
+  });
+
+  /* ===================== Init ===================== */
+  genTitle();
+  setFormat('pfp');
+})();
+</script>
+</body>
+</html>
